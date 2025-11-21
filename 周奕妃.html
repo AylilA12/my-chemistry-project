@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>晶体场理论 - 无机化学知识点</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 配置Tailwind CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#8B5CF6',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease-in-out;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-10 transition-custom" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <i class="fa fa-flask text-primary text-2xl"></i>
+                <span class="font-bold text-xl text-dark">无机化学</span>
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#introduction" class="text-gray-600 hover:text-primary transition-custom">介绍</a>
+                <a href="#theory" class="text-gray-600 hover:text-primary transition-custom">理论基础</a>
+                <a href="#applications" class="text-gray-600 hover:text-primary transition-custom">应用</a>
+                <a href="#examples" class="text-gray-600 hover:text-primary transition-custom">实例</a>
+                <a href="#quiz" class="text-gray-600 hover:text-primary transition-custom">小测验</a>
+            </div>
+            <button class="md:hidden text-gray-600 focus:outline-none" id="menu-toggle">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white shadow-lg absolute w-full" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#introduction" class="text-gray-600 hover:text-primary py-2 transition-custom">介绍</a>
+                <a href="#theory" class="text-gray-600 hover:text-primary py-2 transition-custom">理论基础</a>
+                <a href="#applications" class="text-gray-600 hover:text-primary py-2 transition-custom">应用</a>
+                <a href="#examples" class="text-gray-600 hover:text-primary py-2 transition-custom">实例</a>
+                <a href="#quiz" class="text-gray-600 hover:text-primary py-2 transition-custom">小测验</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="pt-24 pb-16 bg-gradient-to-r from-blue-50 to-purple-50">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-dark leading-tight mb-4">
+                    晶体场理论
+                    <span class="text-primary">Crystal Field Theory</span>
+                </h1>
+                <p class="text-gray-600 text-lg mb-6 max-w-lg">
+                    晶体场理论是解释过渡金属配合物电子结构、光学和磁学性质的重要理论模型，
+                    在无机化学、材料科学等领域有着广泛应用。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#introduction" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-custom flex items-center">
+                        <i class="fa fa-book mr-2"></i> 开始学习
+                    </a>
+                    <a href="#quiz" class="bg-white hover:bg-gray-100 text-primary border border-primary px-6 py-3 rounded-lg font-medium transition-custom flex items-center">
+                        <i class="fa fa-check-circle mr-2"></i> 测试理解
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative w-full max-w-md">
+                    <div class="bg-white rounded-xl shadow-2xl p-6 relative z-10">
+                        <div class="flex justify-center mb-6">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-r from-primary to-accent flex items-center justify-center">
+                                <i class="fa fa-cube text-white text-4xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-bold text-xl mb-2">八面体场分裂</h3>
+                            <p class="text-gray-600 mb-4">d轨道在八面体晶体场中的能量分裂</p>
+                            <div class="relative h-32 w-full">
+                                <canvas id="splittingChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-20 h-20 bg-secondary rounded-lg shadow-lg flex items-center justify-center transform rotate-12 z-0">
+                        <span class="text-white font-bold">d轨道</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- 介绍部分 -->
+        <section id="introduction" class="mb-20">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                        <i class="fa fa-info text-primary text-xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-dark">理论介绍</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom">
+                    <p class="text-gray-700 mb-4">
+                        晶体场理论（Crystal Field Theory，CFT）是由H. Bethe和J.H. van Vleck在20世纪20年代末至30年代初提出的一种理论模型，
+                        用于解释过渡金属配合物的电子结构和物理性质。该理论将配合物中心金属离子与配体之间的相互作用视为纯静电作用，
+                        即带正电的金属离子与带负电的配体（或极性分子的偶极）之间的静电吸引力。
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-8">
+                        <div class="bg-blue-50 rounded-lg p-5 border-l-4 border-primary">
+                            <h4 class="font-bold text-lg mb-2 flex items-center">
+                                <i class="fa fa-check-circle text-primary mr-2"></i> 基本假设
+                            </h4>
+                            <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                                <li>中心金属离子与配体间仅存在静电相互作用</li>
+                                <li>配体被视为点电荷或偶极子</li>
+                                <li>不考虑金属离子的d电子与配体电子云之间的重叠</li>
+                                <li>配体产生的静电场导致金属离子的d轨道发生能级分裂</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-purple-50 rounded-lg p-5 border-l-4 border-accent">
+                            <h4 class="font-bold text-lg mb-2 flex items-center">
+                                <i class="fa fa-lightbulb-o text-accent mr-2"></i> 理论意义
+                            </h4>
+                            <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                                <li>成功解释了配合物的颜色来源</li>
+                                <li>阐明了配合物的磁性性质</li>
+                                <li>解释了配合物的几何构型</li>
+                                <li>为理解配合物的反应活性提供了理论基础</li>
+                                <li>预测了配合物的稳定性规律</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 理论基础部分 -->
+        <section id="theory" class="mb-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center mr-4">
+                        <i class="fa fa-cogs text-secondary text-xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-dark">理论基础</h2>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- d轨道能级分裂 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-custom">
+                        <div class="md:flex">
+                            <div class="md:w-1/2 p-6">
+                                <h3 class="text-xl font-bold mb-4 text-dark">d轨道能级分裂</h3>
+                                <p class="text-gray-700 mb-4">
+                                    在自由金属离子中，5个d轨道（d<sub>xy</sub>、d<sub>yz</sub>、d<sub>xz</sub>、d<sub>x²-y²</sub>、d<sub>z²</sub>）是简并的（能量相同）。
+                                    当配体接近中心离子形成配合物时，配体产生的静电场会使d轨道发生能级分裂。
+                                </p>
+                                <p class="text-gray-700">
+                                    分裂的方式取决于配合物的几何构型，最常见的是八面体构型和四面体构型。
+                                    分裂后，不同d轨道之间的能量差称为晶体场分裂能（Δ）。
+                                </p>
+                            </div>
+                            <div class="md:w-1/2 bg-gray-50 flex items-center justify-center p-6">
+                                <div class="w-full max-w-xs">
+                                    <canvas id="orbitalSplittingChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 晶体场分裂能 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-custom">
+                        <div class="md:flex flex-row-reverse">
+                            <div class="md:w-1/2 p-6">
+                                <h3 class="text-xl font-bold mb-4 text-dark">晶体场分裂能</h3>
+                                <p class="text-gray-700 mb-4">
+                                    晶体场分裂能（Δ）是分裂后最高能级与最低能级之间的能量差。对于八面体场，
+                                    Δ<sub>o</sub>表示eg轨道（d<sub>x²-y²</sub>和d<sub>z²</sub>）与t<sub>2g</sub>轨道（d<sub>xy</sub>、d<sub>yz</sub>、d<sub>xz</sub>）之间的能量差。
+                                </p>
+                                <p class="text-gray-700">
+                                    分裂能的大小受配体性质、中心离子电荷和半径等因素影响。根据分裂能的大小，
+                                    配体可分为强场配体（如CN<sup>-</sup>、CO）和弱场配体（如I<sup>-</sup>、Br<sup>-</sup>）。
+                                </p>
+                            </div>
+                            <div class="md:w-1/2 bg-gray-50 flex items-center justify-center p-6">
+                                <div class="w-full max-w-xs">
+                                    <canvas id="energyLevelChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 电子排布与磁性 -->
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom">
+                        <h3 class="text-xl font-bold mb-4 text-dark">电子排布与磁性</h3>
+                        <p class="text-gray-700 mb-4">
+                            晶体场中d电子的排布遵循能量最低原理和洪德规则，但受到分裂能（Δ）和电子成对能（P）相对大小的影响：
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mt-6">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold mb-2 text-primary">高自旋构型（弱场）</h4>
+                                <p class="text-gray-700 text-sm mb-2">当Δ < P时，电子倾向于先分占不同轨道且自旋平行</p>
+                                <div class="flex justify-center">
+                                    <div class="w-32 h-24 bg-blue-50 rounded p-2 flex flex-col justify-around">
+                                        <div class="flex justify-between">
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-blue-200 flex items-center justify-center">↑</div>
+                                                <div class="text-xs mt-1">t<sub>2g</sub></div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-blue-200 flex items-center justify-center">↑</div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-blue-200 flex items-center justify-center">↑</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-around">
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-blue-200 flex items-center justify-center">↑</div>
+                                                <div class="text-xs mt-1">e<sub>g</sub></div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-blue-200 flex items-center justify-center">↑</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-xs text-center mt-2">例如：[FeF<sub>6</sub>]<sup>3-</sup>，未成对电子数=5</p>
+                            </div>
+                            
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold mb-2 text-accent">低自旋构型（强场）</h4>
+                                <p class="text-gray-700 text-sm mb-2">当Δ > P时，电子倾向于先成对填充低能级轨道</p>
+                                <div class="flex justify-center">
+                                    <div class="w-32 h-24 bg-purple-50 rounded p-2 flex flex-col justify-around">
+                                        <div class="flex justify-between">
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-purple-200 flex items-center justify-center">↑↓</div>
+                                                <div class="text-xs mt-1">t<sub>2g</sub></div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-purple-200 flex items-center justify-center">↑↓</div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-purple-200 flex items-center justify-center">↑↓</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-around">
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-purple-200"></div>
+                                                <div class="text-xs mt-1">e<sub>g</sub></div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-6 h-6 rounded-full bg-purple-200"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-xs text-center mt-2">例如：[Fe(CN)<sub>6</sub>]<sup>3-</sup>，未成对电子数=1</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-700 mt-4">
+                            配合物的磁性与未成对电子数相关，可通过磁矩（μ）进行实验测定。磁矩与未成对电子数（n）的关系为：
+                            μ ≈ √[n(n+2)] 玻尔磁子（μ<sub>B</sub>）。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 应用部分 -->
+        <section id="applications" class="mb-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mr-4">
+                        <i class="fa fa-puzzle-piece text-accent text-xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-dark">理论应用</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- 颜色解释 -->
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-paint-brush text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">颜色解释</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            过渡金属配合物通常具有特征颜色，这是由于电子在分裂后的d轨道之间发生跃迁（d-d跃迁），
+                            吸收了可见光中特定波长的光，而呈现出互补色。
+                        </p>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium">吸收波长</span>
+                                <span class="text-sm text-gray-600">400-700 nm</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                                <div class="bg-gradient-to-r from-violet-500 via-blue-500 via-green-500 via-yellow-500 to-red-500 h-2.5 rounded-full"></div>
+                            </div>
+                            <p class="text-gray-600 text-sm italic">
+                                例如：[Ti(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup>吸收蓝绿色光，呈现紫红色
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 配合物稳定性 -->
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-shield text-secondary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">配合物稳定性</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            晶体场稳定化能（CFSE）是指d电子进入分裂后的轨道所获得的额外稳定性。
+                            CFSE越大，配合物越稳定。
+                        </p>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-bold text-sm mb-2">八面体配合物的CFSE计算</h4>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm">t<sub>2g</sub>轨道每个电子</span>
+                                <span class="text-sm font-medium">-0.4Δ<sub>o</sub></span>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm">e<sub>g</sub>轨道每个电子</span>
+                                <span class="text-sm font-medium">+0.6Δ<sub>o</sub></span>
+                            </div>
+                            <div class="border-t border-gray-200 my-2 pt-2">
+                                <span class="text-sm font-bold">CFSE = (-0.4n<sub>t2g</sub> + 0.6n<sub>eg</sub>)Δ<sub>o</sub></span>
+                            </div>
+                            <p class="text-gray-600 text-sm italic">
+                                例如：[Fe(CN)<sub>6</sub>]<sup>4-</sup>的CFSE = -2.4Δ<sub>o</sub>，稳定性高
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 几何构型 -->
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-cube text-orange-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">几何构型</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            晶体场理论可以解释配合物的几何构型。不同构型（八面体、四面体、正方形等）
+                            对应不同的d轨道分裂方式和分裂能大小。
+                        </p>
+                        <div class="grid grid-cols-3 gap-2 mb-2">
+                            <div class="text-center p-2 bg-gray-50 rounded">
+                                <div class="w-12 h-12 mx-auto mb-1 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fa fa-diamond text-blue-500"></i>
+                                </div>
+                                <div class="text-xs">八面体</div>
+                                <div class="text-xs text-gray-500">Δ<sub>o</sub></div>
+                            </div>
+                            <div class="text-center p-2 bg-gray-50 rounded">
+                                <div class="w-12 h-12 mx-auto mb-1 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fa fa-square text-green-500"></i>
+                                </div>
+                                <div class="text-xs">四面体</div>
+                                <div class="text-xs text-gray-500">Δ<sub>t</sub> ≈ 4/9Δ<sub>o</sub></div>
+                            </div>
+                            <div class="text-center p-2 bg-gray-50 rounded">
+                                <div class="w-12 h-12 mx-auto mb-1 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <i class="fa fa-th text-purple-500"></i>
+                                </div>
+                                <div class="text-xs">正方形</div>
+                                <div class="text-xs text-gray-500">Δ<sub>s</sub> > Δ<sub>o</sub></div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm italic">
+                            对于d<sup>8</sup>构型离子（如Ni<sup>2+</sup>），在强场配体作用下倾向于形成正方形构型
+                        </p>
+                    </div>
+                    
+                    <!--  Jahn-Teller效应 -->
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-custom">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-balance-scale text-red-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">Jahn-Teller效应</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            Jahn-Teller效应指出，在非线性分子中，如果一个体系的基态有多个简并态，
+                            则分子会发生畸变以消除这种简并性，从而达到更稳定的构型。
+                        </p>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-bold text-sm mb-2">常见的Jahn-Teller畸变</h4>
+                            <div class="flex flex-col space-y-2">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-2">
+                                        <i class="fa fa-arrow-up text-red-500 text-xs"></i>
+                                        <i class="fa fa-arrow-down text-red-500 text-xs ml-1"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm">轴向伸长（Z-out）</div>
+                                        <div class="text-xs text-gray-500">如[Cu(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-2">
+                                        <i class="fa fa-arrows-h text-blue-500 text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm">轴向压缩（Z-in）</div>
+                                        <div class="text-xs text-gray-500">如某些Cr<sup>2+</sup>配合物</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 实例部分 -->
+        <section id="examples" class="mb-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center mr-4">
+                        <i class="fa fa-list-alt text-green-500 text-xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-dark">实例分析</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">配合物</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">中心离子</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">d电子数</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">分裂能</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">自旋状态</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">颜色</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">磁矩(μ<sub>B</sub>)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">[Ti(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Ti<sup>3+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">d<sup>1</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Δ<sub>o</sub> = 20,300 cm<sup>-1</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">—</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">紫红色</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1.73</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">[Fe(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Fe<sup>2+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">d<sup>6</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Δ<sub>o</sub> = 10,400 cm<sup>-1</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-primary">高自旋</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">浅绿色</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5.2</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">[Fe(CN)<sub>6</sub>]<sup>4-</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Fe<sup>2+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">d<sup>6</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Δ<sub>o</sub> = 33,800 cm<sup>-1</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-accent">低自旋</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">黄色</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">0</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">[CoF<sub>6</sub>]<sup>3-</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Co<sup>3+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">d<sup>6</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Δ<sub>o</sub> = 13,000 cm<sup>-1</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-primary">高自旋</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">蓝色</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">4.9</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">[Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Co<sup>3+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">d<sup>6</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Δ<sub>o</sub> = 22,900 cm<sup>-1</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-accent">低自旋</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">橙黄色</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">0</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">[Cu(NH<sub>3</sub>)<sub>4</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Cu<sup>2+</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">d<sup>9</sup></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">— (畸变八面体)</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">—</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">深蓝色</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1.73</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 配体光谱化学序列 -->
+                <div class="mt-10 bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-dark">配体光谱化学序列</h3>
+                    <p class="text-gray-700 mb-4">
+                        光谱化学序列是根据配体产生的晶体场分裂能大小排列的序列，反映了配体的场强：
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-2 py-4 bg-gray-50 rounded-lg">
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">I<sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-xs font-medium">Br<sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">Cl<sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">SCN<sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">F<sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-medium">OH<sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium">H<sub>2</sub>O</sub></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-xs font-medium">NCS<sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">NH<sub>3</sub></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-xs font-medium">en</sub></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">bpy</sub></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">phen</sub></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">NO<sub>2</sub><sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-medium">CN<sup>-</sup></span>
+                        <span class="text-gray-400"> &lt; </span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium">CO</sub></span>
+                    </div>
+                    <p class="text-gray-600 text-sm mt-4 italic">
+                        序列左边为弱场配体（产生较小的分裂能），右边为强场配体（产生较大的分裂能）。
+                        对于d<sup>4</sup>-d<sup>7</sup>构型的离子，弱场配体形成高自旋配合物，强场配体形成低自旋配合物。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 小测验部分 -->
+        <section id="quiz" class="mb-12">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 rounded-full bg-yellow-500/10 flex items-center justify-center mr-4">
+                        <i class="fa fa-check-square-o text-yellow-500 text-xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-dark">知识小测验</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6" id="quiz-container">
+                    <!-- 问题1 -->
+                    <div class="mb-8" id="question-1">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
+                                <span class="font-bold text-primary">1</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold mb-3 text-dark">在八面体晶体场中，d轨道分裂为几组能级？</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="1" data-answer="A">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">A</span>
+                                            </div>
+                                            <span>1组</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="1" data-answer="B">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">B</span>
+                                            </div>
+                                            <span>2组</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="1" data-answer="C">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">C</span>
+                                            </div>
+                                            <span>3组</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="1" data-answer="D">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">D</span>
+                                            </div>
+                                            <span>5组</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 hidden" id="feedback-1">
+                                    <div class="p-3 rounded-lg bg-green-50 border border-green-200">
+                                        <div class="flex items-start">
+                                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                                                <i class="fa fa-check text-green-500 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-green-800">正确答案：B（2组）</div>
+                                                <p class="text-sm text-green-700 mt-1">在八面体晶体场中，5个简并的d轨道分裂为两组：能量较高的e<sub>g</sub>轨道（d<sub>x²-y²</sub>和d<sub>z²</sub>）和能量较低的t<sub>2g</sub>轨道（d<sub>xy</sub>、d<sub>yz</sub>、d<sub>xz</sub>）。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题2 -->
+                    <div class="mb-8" id="question-2">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
+                                <span class="font-bold text-primary">2</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold mb-3 text-dark">下列哪种配体产生的晶体场分裂能最大？</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="2" data-answer="A">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">A</span>
+                                            </div>
+                                            <span>F<sup>-</sup></span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="2" data-answer="B">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">B</span>
+                                            </div>
+                                            <span>NH<sub>3</sub></span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="2" data-answer="C">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">C</span>
+                                            </div>
+                                            <span>CN<sup>-</sup></span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="2" data-answer="D">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">D</span>
+                                            </div>
+                                            <span>Cl<sup>-</sup></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 hidden" id="feedback-2">
+                                    <div class="p-3 rounded-lg bg-green-50 border border-green-200">
+                                        <div class="flex items-start">
+                                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                                                <i class="fa fa-check text-green-500 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-green-800">正确答案：C（CN<sup>-</sup>）</div>
+                                                <p class="text-sm text-green-700 mt-1">根据光谱化学序列，CN<sup>-</sup>是强场配体，产生的晶体场分裂能最大。配体场强顺序为：CN<sup>-</sup> > NH<sub>3</sub> > F<sup>-</sup> > Cl<sup>-</sup>。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题3 -->
+                    <div class="mb-8" id="question-3">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
+                                <span class="font-bold text-primary">3</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold mb-3 text-dark">对于d<sup>6</sup>构型的过渡金属离子，在弱场配体作用下形成的配合物具有什么自旋状态？</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="3" data-answer="A">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">A</span>
+                                            </div>
+                                            <span>高自旋，4个未成对电子</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="3" data-answer="B">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">B</span>
+                                            </div>
+                                            <span>高自旋，5个未成对电子</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="3" data-answer="C">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">C</span>
+                                            </div>
+                                            <span>低自旋，0个未成对电子</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="3" data-answer="D">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">D</span>
+                                            </div>
+                                            <span>低自旋，1个未成对电子</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 hidden" id="feedback-3">
+                                    <div class="p-3 rounded-lg bg-green-50 border border-green-200">
+                                        <div class="flex items-start">
+                                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                                                <i class="fa fa-check text-green-500 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-green-800">正确答案：A（高自旋，4个未成对电子）</div>
+                                                <p class="text-sm text-green-700 mt-1">在弱场条件下，分裂能Δ < 电子成对能P，电子倾向于先分占不同轨道且自旋平行。d<sup>6</sup>构型离子的电子排布为t<sub>2g</sub><sup>4</sup>e<sub>g</sub><sup>2</sup>，有4个未成对电子，形成高自旋配合物。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题4 -->
+                    <div class="mb-8" id="question-4">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
+                                <span class="font-bold text-primary">4</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold mb-3 text-dark">过渡金属配合物的颜色主要来源于什么跃迁？</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="4" data-answer="A">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">A</span>
+                                            </div>
+                                            <span>σ-σ*跃迁</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="4" data-answer="B">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">B</span>
+                                            </div>
+                                            <span>π-π*跃迁</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="4" data-answer="C">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">C</span>
+                                            </div>
+                                            <span>d-d跃迁</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="4" data-answer="D">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">D</span>
+                                            </div>
+                                            <span>电荷转移跃迁</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 hidden" id="feedback-4">
+                                    <div class="p-3 rounded-lg bg-green-50 border border-green-200">
+                                        <div class="flex items-start">
+                                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                                                <i class="fa fa-check text-green-500 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-green-800">正确答案：C（d-d跃迁）</div>
+                                                <p class="text-sm text-green-700 mt-1">过渡金属配合物的颜色主要来源于d电子在分裂后的不同d轨道之间的跃迁（d-d跃迁）。电子吸收特定波长的可见光能量从低能级d轨道跃迁至高能级d轨道，配合物呈现出被吸收光的互补色。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题5 -->
+                    <div id="question-5">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
+                                <span class="font-bold text-primary">5</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold mb-3 text-dark">晶体场稳定化能（CFSE）的大小与配合物的什么性质相关？</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="5" data-answer="A">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">A</span>
+                                            </div>
+                                            <span>颜色</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="5" data-answer="B">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">B</span>
+                                            </div>
+                                            <span>磁性</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="5" data-answer="C">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">C</span>
+                                            </div>
+                                            <span>稳定性</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-custom quiz-option" data-question="5" data-answer="D">
+                                        <div class="flex items-center">
+                                            <div class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center mr-2">
+                                                <span class="text-sm font-medium">D</span>
+                                            </div>
+                                            <span>几何构型</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 hidden" id="feedback-5">
+                                    <div class="p-3 rounded-lg bg-green-50 border border-green-200">
+                                        <div class="flex items-start">
+                                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                                                <i class="fa fa-check text-green-500 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-green-800">正确答案：C（稳定性）</div>
+                                                <p class="text-sm text-green-700 mt-1">晶体场稳定化能是指d电子进入分裂后的轨道所获得的额外稳定性。CFSE越大，配合物越稳定。CFSE是影响配合物稳定性的重要因素之一。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <div class="text-gray-600">
+                                <span id="correct-count">0</span>/5 题正确
+                            </div>
+                            <button id="reset-quiz" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 font-medium transition-custom">
+                                重置测验
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-flask text-primary text-2xl mr-2"></i>
+                        <span class="font-bold text-xl">无机化学</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        本网页介绍了晶体场理论的基本概念、理论基础及其在无机化学中的应用。
+                        晶体场理论是理解过渡金属配合物结构和性质的重要工具。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">相关资源</h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-custom flex items-center">
+                                <i class="fa fa-book mr-2"></i> 无机化学教材
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-custom flex items-center">
+                                <i class="fa fa-video-camera mr-2"></i> 在线课程视频
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-custom flex items-center">
+                                <i class="fa fa-flask mr-2"></i> 实验演示
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-custom flex items-center">
+                                <i class="fa fa-question-circle mr-2"></i> 常见问题
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-custom flex items-center">
+                                <i class="fa fa-file-text mr-2"></i> 研究论文
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-map-marker mr-3 w-5 text-center"></i>
+                            <span>化学系，大学路100号</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-envelope mr-3 w-5 text-center"></i>
+                            <span>chemistry@university.edu</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-phone mr-3 w-5 text-center"></i>
+                            <span>+86 10 12345678</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fa fa-clock-o mr-3 w-5 text-center"></i>
+                            <span>周一至周五: 9:00 - 17:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-6 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>© 2025 无机化学教学资源. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-custom">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-lg');
+                navbar.classList.remove('py-3');
+                
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow-lg');
+                
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const
